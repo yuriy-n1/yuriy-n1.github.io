@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCyberCanvas();
   initTypewriter();
   initSystemClock();
-  initCrtToggle();
   initScrollReveal();
   initCopyButtons();
   initInteractiveCli();
@@ -31,7 +30,7 @@ function initCyberCanvas() {
 
   const particles = [];
   const particleCount = Math.min(75, Math.floor((width * height) / 18000));
-  const colors = ['#00f0ff', '#00ff9d', '#b829ff', '#ff0055'];
+  const colors = ['#ffffff', '#d4d4d4', '#a3a3a3', '#737373'];
 
   for (let i = 0; i < particleCount; i++) {
     particles.push({
@@ -76,7 +75,7 @@ function initCyberCanvas() {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 135) * 0.22})`;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / 135) * 0.18})`;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }
@@ -135,41 +134,68 @@ function initTypewriter() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Live UTC HUD Clock
+   3. Live Local HUD Clock (12h / 24h Toggleable)
    -------------------------------------------------------------------------- */
 function initSystemClock() {
   const clockEl = document.getElementById('sys-clock');
   if (!clockEl) return;
 
+  let use24Hour = false;
+  try {
+    use24Hour = localStorage.getItem('clock-24h') === 'true';
+  } catch {
+    // Ignore storage errors
+  }
+
+  function getLocalTimeZone(date) {
+    try {
+      const parts = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' }).formatToParts(date);
+      const tzPart = parts.find((p) => p.type === 'timeZoneName');
+      return tzPart ? tzPart.value : '';
+    } catch {
+      return '';
+    }
+  }
+
   function updateClock() {
     const now = new Date();
-    const hh = String(now.getUTCHours()).padStart(2, '0');
-    const mm = String(now.getUTCMinutes()).padStart(2, '0');
-    const ss = String(now.getUTCSeconds()).padStart(2, '0');
-    clockEl.textContent = `${hh}:${mm}:${ss} UTC`;
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    let timeStr;
+
+    if (use24Hour) {
+      const hh = String(now.getHours()).padStart(2, '0');
+      timeStr = `${hh}:${mm}:${ss}`;
+    } else {
+      const hours24 = now.getHours();
+      const period = hours24 >= 12 ? 'PM' : 'AM';
+      const hours12 = hours24 % 12 || 12;
+      timeStr = `${hours12}:${mm}:${ss} ${period}`;
+    }
+
+    const tz = getLocalTimeZone(now);
+    clockEl.textContent = tz ? `${timeStr} ${tz}` : timeStr;
+    clockEl.title = use24Hour
+      ? 'Click to switch to 12-hour format'
+      : 'Click to switch to 24-hour format';
   }
+
+  clockEl.addEventListener('click', () => {
+    use24Hour = !use24Hour;
+    try {
+      localStorage.setItem('clock-24h', String(use24Hour));
+    } catch {
+      // Ignore storage errors
+    }
+    updateClock();
+  });
 
   updateClock();
   setInterval(updateClock, 1000);
 }
 
 /* --------------------------------------------------------------------------
-   4. CRT Overlay Toggle
-   -------------------------------------------------------------------------- */
-function initCrtToggle() {
-  const btn = document.getElementById('toggle-crt');
-  const stateSpan = document.getElementById('crt-state');
-  if (!btn || !stateSpan) return;
-
-  btn.addEventListener('click', () => {
-    const enabled = document.body.classList.toggle('crt-enabled');
-    stateSpan.textContent = enabled ? 'ON' : 'OFF';
-    btn.setAttribute('aria-pressed', String(enabled));
-  });
-}
-
-/* --------------------------------------------------------------------------
-   5. Scroll Reveal Observer
+   4. Scroll Reveal Observer
    -------------------------------------------------------------------------- */
 function initScrollReveal() {
   const reveals = document.querySelectorAll('.reveal');
@@ -254,7 +280,7 @@ function initInteractiveCli() {
     output.appendChild(cmdLine);
 
     const responseLine = document.createElement('div');
-    responseLine.style.color = '#00f0ff';
+    responseLine.style.color = '#ffffff';
     responseLine.textContent =
       commands[cmd] || `Command not recognized: '${raw}'. Type 'help' for available commands.`;
     output.appendChild(responseLine);

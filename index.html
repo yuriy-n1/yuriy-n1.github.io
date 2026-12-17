@@ -6,15 +6,14 @@
   <title>YURIY NEYRA ALVARADO // CYBERNETIC DOSSIER [yuriy-n1]</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="crt-enabled">
+<body>
   <!-- Background Cyber Canvas -->
   <canvas id="cyber-canvas" aria-hidden="true"></canvas>
 
-  <!-- CRT Scanline & Vignette Overlay -->
-  <div class="crt-overlay" aria-hidden="true"></div>
+  <!-- Grid Overlay -->
   <div class="grid-overlay" aria-hidden="true"></div>
 
   <!-- Top System HUD & Navigation -->
@@ -36,10 +35,7 @@
       </nav>
 
       <div class="hud-controls">
-        <button id="toggle-crt" class="cyber-btn-sm" title="Toggle CRT Scanlines" aria-pressed="true">
-          CRT: <span id="crt-state">ON</span>
-        </button>
-        <span id="sys-clock" class="sys-clock">00:00:00 UTC</span>
+        <button type="button" id="sys-clock" class="sys-clock" title="Click to toggle 12/24-hour format" aria-label="Local time — click to toggle 12-hour or 24-hour format">--:--:--</button>
       </div>
     </div>
   </header>
@@ -48,21 +44,11 @@
     <!-- HERO SECTION + TOP CONTACT -->
     <section class="hero-section section-block" id="contact-top">
       <div class="terminal-window hero-terminal">
-        <div class="terminal-bar">
-          <div class="terminal-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-amber"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <div class="terminal-title">root@uottawa-node:~# ./init_dossier.sh --operative="Yuriy Neyra Alvarado"</div>
-          <div class="terminal-meta">TARGET: SUMMER 2027 CO-OP</div>
-        </div>
-
         <div class="terminal-body">
           <div class="hero-grid">
             <div class="hero-Main">
               <div class="cyber-badge">UOTTAWA SOFTWARE ENGINEERING // SEEKING SUMMER 2027 CO-OP</div>
-              <h1 class="glitch-title" data-text="YURIY NEYRA ALVARADO">YURIY NEYRA ALVARADO</h1>
+              <h1 class="glitch-title">YURIY <span class="last-name">NEYRA&nbsp;ALVARADO</span></h1>
               <div class="typing-line">
                 <span class="prompt-symbol">&gt;</span>
                 <span id="typewriter" class="typewriter-text">Aspiring Software Developer | B.A.Sc. Software Engineering @ uOttawa</span>
@@ -246,7 +232,7 @@
               <span class="tag">Java</span>
               <span class="tag">Algorithmic Design</span>
               <span class="tag">Git / GitHub</span>
-              <a href="https://github.com/yuriy-n1/ITI1520-Devoir4" target="_blank" rel="noopener noreferrer" class="tag" style="text-decoration:none; border-color: var(--neon-purple); color: #e09eff;">[ITI1520 Repo ↗]</a>
+              <a href="https://github.com/yuriy-n1/ITI1520-Devoir4" target="_blank" rel="noopener noreferrer" class="tag" style="text-decoration:none; border-color: var(--neon-purple); color: var(--neon-purple);">[ITI1520 Repo ↗]</a>
             </div>
           </div>
         </article>
